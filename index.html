@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="cloud (1).png" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="app">
+
+    <div id="search-view">
+
+      <div class="brand-wrap">
+        <div class="brand">WeatherNow</div>
+        <div class="tagline">Real-time weather &mdash; beautifully presented !</div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="city-input" placeholder="Enter a city name..." autocomplete="on" />
+        <button class="search-btn" onclick="getWeather()">Get Weather</button>
+      </div>
+
+      <button class="geo-btn" onclick="getGeoWeather()">&#9762; Use my location</button>
+
+      <div class="unit-toggle">
+        <button class="unit-btn active" id="btn-c" onclick="setUnit('C')">°C</button>
+        <button class="unit-btn" id="btn-f" onclick="setUnit('F')">°F</button>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+      <div class="loading"   id="loading">Fetching weather data...</div>
+
+    </div>
+
+    <div id="weather-view">
+
+      <button class="back-btn" onclick="goBack()">&#8592; Search again</button>
+
+      <div class="weather-card">
+
+        <div class="card-top">
+          <div>
+            <div class="city-name" id="w-city"></div>
+            <div class="city-date" id="w-date"></div>
+          </div>
+          <div class="unit-toggle-small">
+            <button class="unit-btn-sm active" id="btn-c2" onclick="setUnit('C')">°C</button>
+            <button class="unit-btn-sm"        id="btn-f2" onclick="setUnit('F')">°F</button>
+          </div>
+        </div>
+
+        <div class="weather-main">
+          <div class="weather-icon-big" id="w-icon"></div>
+          <div class="temp-display">
+            <div class="temp-big">
+              <span id="w-temp"></span><span class="temp-unit" id="w-unit">°C</span>
+            </div>
+            <div class="weather-desc" id="w-desc"></div>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-card">
+            <div class="detail-label">Feels Like</div>
+            <div class="detail-val"  id="w-feels"></div>
+            <div class="detail-sub">apparent temp</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Humidity</div>
+            <div class="detail-val"  id="w-hum"></div>
+            <div class="detail-sub">relative</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Wind</div>
+            <div class="detail-val"  id="w-wind"></div>
+            <div class="detail-sub">km/h</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Visibility</div>
+            <div class="detail-val"  id="w-vis"></div>
+            <div class="detail-sub">kilometers</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Pressure</div>
+            <div class="detail-val"  id="w-pres"></div>
+            <div class="detail-sub">hPa</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">UV Index</div>
+            <div class="detail-val"  id="w-uv"></div>
+            <div class="detail-sub" id="w-uv-label">moderate</div>
+          </div>
+        </div>
+
+        <div class="forecast-title">5-Day Forecast</div>
+        <div class="forecast-row" id="forecast-row"></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
